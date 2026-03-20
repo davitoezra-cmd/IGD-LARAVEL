@@ -8,7 +8,7 @@ class Petugas extends Model
 {
     protected $table = 'petugas';
     protected $primaryKey = 'id_petugas';
-    protected $fillable = ['nama_petugas', 'jabatan'];
+    protected $fillable = ['nama_petugas', 'jabatan','telepon'];
 
     public function registrasis()
     {

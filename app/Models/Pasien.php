@@ -8,7 +8,7 @@ class Pasien extends Model
 {
     protected $table = 'pasiens';
     protected $primaryKey = 'id_pasien';
-    protected $fillable = ['nama_pasien', 'tanggal_lahir', 'jenis_kelamin', 'alamat'];
+    protected $fillable = ['nama', 'nik', 'alamat', 'telepon'];
 
     public function registrasis()
     {

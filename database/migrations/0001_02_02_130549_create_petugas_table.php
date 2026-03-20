@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id('id_petugas');
             $table->string('nama_petugas');
             $table->string('jabatan');
+            $table->string('telepon')->nullable();
             $table->timestamps();
         });
     }

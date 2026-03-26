@@ -16,6 +16,8 @@ return new class extends Migration
             $table->foreignId('id_pasien')->constrained('pasiens', 'id_pasien')->onDelete('cascade');
             $table->foreignId('id_petugas')->constrained('petugas', 'id_petugas')->onDelete('cascade');
             $table->dateTime('tanggal_masuk');
+            $table->string('nomor_antrian');
+            $table->enum('status', ['Antre', 'Ditangani', 'Selesai', 'Batal'])->default('Antre');
             $table->timestamps();
         });
     }

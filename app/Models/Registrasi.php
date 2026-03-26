@@ -6,9 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Registrasi extends Model
 {
+    public $incrementing = true;
+    protected $keyType = 'int';
     protected $table = 'registrasis';
     protected $primaryKey = 'id_registrasi';
-    protected $fillable = ['id_pasien', 'id_petugas', 'tanggal_registrasi'];
+    protected $fillable = ['id_pasien', 'id_petugas', 'tanggal_masuk', 'nomor_antrian', 'status'];
 
     public function pasien()
     {
@@ -24,15 +26,9 @@ class Registrasi extends Model
         return $this->hasOne(Triase::class, 'id_registrasi', 'id_registrasi');
     }
 
-    public function antrian()
-    {
-        return $this->hasOne(Antrian::class, 'id_registrasi', 'id_registrasi');
-    }
+    
 
-    public function statusPasien()
-    {
-        return $this->hasMany(StatusPasien::class, 'id_registrasi', 'id_registrasi');
-    }
+   
 
     public function rekamTindakan()
     {

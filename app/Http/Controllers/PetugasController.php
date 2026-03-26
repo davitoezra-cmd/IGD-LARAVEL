@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Petugas;
 
 class PetugasController extends Controller
 {
@@ -17,7 +18,7 @@ class PetugasController extends Controller
         $request->validate([
             'nama_petugas' => 'required|string|max:100',
             'jabatan' => 'required|string|max:50',
-            'telepon' => 'nullable|numeric',
+            'telepon' => 'required|numeric',
         ]);
 
         Petugas::create($request->all());

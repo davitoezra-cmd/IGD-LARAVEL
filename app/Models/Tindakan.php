@@ -8,7 +8,7 @@ class Tindakan extends Model
 {
     protected $table = 'tindakans';
     protected $primaryKey = 'id_tindakan';
-    protected $fillable = ['nama_tindakan'];
+    protected $fillable = ['nama_tindakan','biaya'];
 
     public function rekamTindakans()
     {

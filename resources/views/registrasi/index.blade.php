@@ -63,8 +63,12 @@
         <li><a href="{{ route('registrasi.index') }}" class="active">REGISTRASI IGD</a></li>
         <li><a href="{{ route('tindakan.index') }}"> TINDAKAN</a></li>
         <li><a href="{{ route('rekam_tindakan.index') }}">REKAM TINDAKAN</a></li>
-        <li><a href="{{ route('pasien.index') }}">DATA PASIEN</a></li>
-        <li><a href="{{ route('petugas.index') }}">DATA PETUGAS</a></li>
+        <li><a href="{{ route('pasien.index') }}">PASIEN</a></li>
+        <li><a href="{{ route('petugas.index') }}"> PETUGAS</a></li>
+        <li><a href="{{ route('obat.index') }}"> OBAT</a></li>
+        <li><a href="{{ route('rekam_obat.index') }}">REKAM OBAT</a></li>
+        <li><a href="{{ route('disposisi.index') }}">DISPOSISI</a></li>
+
     </ul>
 </nav>
 

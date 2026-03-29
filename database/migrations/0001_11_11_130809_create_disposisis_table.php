@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('disposisis', function (Blueprint $table) {
             $table->id('id_disposisi');
             $table->foreignId('id_registrasi')->constrained('registrasis', 'id_registrasi')->onDelete('cascade');
-            $table->enum('jenis_disposisi', ['Rujuk', 'Rawat Inap', 'Rawat Jalan']);
+            $table->enum('jenis_disposisi', ['Rujuk', 'Rawat_Inap', 'Rawat_Jalan']);
             $table->timestamps();
         });
     }

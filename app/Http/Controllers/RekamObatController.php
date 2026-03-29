@@ -3,13 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\RekamObat;
 
 class RekamObatController extends Controller
 {
     public function index()
     {
-        $data= RekamObat::all();
-        return view('rekam_obat.index', compact('data'));
+       // agar bisa menampilkan nama pasien dan obat di view
+            $data = RekamObat::with(['registrasi.pasien', 'obat'])->get();
+    
+    // Ambil data untuk pilihan di Dropdown
+             $registrasi = \App\Models\Registrasi::with('pasien')->get();
+             $obat = \App\Models\Obat::all();
+
+    return view('rekam_obat.index', compact('data', 'registrasi', 'obat'));
     }
 
     public function store(Request $request)
@@ -17,7 +24,7 @@ class RekamObatController extends Controller
         $request->validate([
             'id_registrasi' => 'required|exists:registrasis,id_registrasi',
             'id_obat' => 'required|exists:obats,id_obat',
-            'tanggal_obat' => 'required|date',
+            'jumlah' => 'required|integer|min:1',
         ]);
 
         RekamObat::create($request->all());

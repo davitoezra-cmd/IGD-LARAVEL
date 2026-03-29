@@ -63,7 +63,7 @@ class RegistrasiController extends Controller
         'suhu'           => $request->suhu
     ]);
 
-    return redirect()->route('rekam_tindakan.index')->with('success', 'Registrasi Berhasil! No Antrean: ' . $nomorAntrean);
+    return redirect()->route('tindakan.index')->with('success', 'Registrasi Berhasil! No Antrean: ' . $nomorAntrean);
 }
 
     public function destroy($id)

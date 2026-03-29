@@ -28,7 +28,7 @@ Route::resource('registrasi', RegistrasiController::class);
 Route::resource('disposisi', DisposisiController::class);
 
 // Route untuk Rekam Medis (Obat & Tindakan)
-Route::resource('rekam-obat', RekamObatController::class);
+Route::resource('rekam_obat', RekamObatController::class);
 Route::resource('rekam_tindakan', RekamTindakanController::class);
 
 // Route Master Data (Logistik & SDM)

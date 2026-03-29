@@ -3,15 +3,17 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Disposisi;
+use App\Models\Registrasi;
 
 class DisposisiController extends Controller
 {
     public function index()
     {
-        $data= Disposisi::all();
-        return view('disposisi.index', compact('data'));
+        $data = \App\Models\Disposisi::with('registrasi.pasien')->get();
+        $registrasi = \App\Models\Registrasi::with('pasien')->get(); // agar bisa dropdown
+        return view('disposisi.index', compact('data', 'registrasi'));
     }
-
     public function store(Request $request)
     {
         $request->validate([

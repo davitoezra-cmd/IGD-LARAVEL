@@ -15,4 +15,9 @@ class RekamObat extends Model
         return $this->belongsTo(Obat::class, 'id_obat', 'id_obat'); 
     
 }
+
+    public function registrasi()
+    {
+        return $this->belongsTo(Registrasi::class, 'id_registrasi', 'id_registrasi'); 
+    }
 }

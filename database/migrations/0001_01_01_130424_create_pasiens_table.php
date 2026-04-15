@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('pasiens', function (Blueprint $table) {
             $table->id('id_pasien');
             $table->string('nama');
-            $table->string('nik')->unique();
+            
             $table->text('alamat');
             $table->string('telepon');
             $table->timestamps();

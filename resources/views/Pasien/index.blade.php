@@ -123,10 +123,7 @@
             <h3 style="margin-top:0">Pendaftaran Pasien</h3>
             <form action="{{ route('pasien.store') }}" method="POST">
                 @csrf
-                <div class="form-group">
-                    <label>NIK (16 Digit)</label>
-                    <input type="number" name="nik" placeholder="35xxxxxxxxxxxxxx" required>
-                </div>
+                
                 <div class="form-group">
                     <label>Nama Pasien</label>
                     <input type="text" name="nama" placeholder="Nama Lengkap" required>

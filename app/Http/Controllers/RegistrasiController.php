@@ -36,16 +36,14 @@ class RegistrasiController extends Controller
         'tekanan_darah' => 'required|string',
         'suhu' => 'required|numeric|min:30|max:45',
     ]);
+  // AMBIL HANYA TANGGALNYA SAJA (Tanpa Jam) dari inputan user
+    $tanggalInput = date('Y-m-d', strtotime($request->tanggal_registrasi));
 
-    // 1. untuk menghitung berapa pasien yang datang
-    $jumlahPasien = Registrasi::whereDate('tanggal_masuk', date('Y-m-d'))->count();
+    // Hitung pasien berdasarkan tanggal yang diinput user
+    $jumlahPasien = Registrasi::count();
 
-// 2. untuk membuat nomor antrian(ditambah 1)
     $nomorUrut = $jumlahPasien + 1;
-
-// 3.untuk menggabungkan jadi format antrean (Contoh: A-001)
     $nomorAntrean = "A-" . str_pad($nomorUrut, 3, '0', STR_PAD_LEFT);
-    
     $reg = Registrasi::create([
         'id_pasien'     => $request->id_pasien,
         'id_petugas'    => $request->id_petugas,

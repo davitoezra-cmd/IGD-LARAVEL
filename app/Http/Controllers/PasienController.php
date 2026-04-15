@@ -18,7 +18,7 @@ class PasienController extends Controller
     {
         $request->validate([
             'nama' => 'required|string|max:100',
-            'nik' => 'required|numeric|digits:16|unique:pasiens,nik',
+           
             'alamat' => 'required|string',
             'telepon' => 'required|numeric',
         ]);
